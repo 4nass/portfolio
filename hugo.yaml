@@ -51,7 +51,7 @@ params:
   fingerprintAlgorithm: sha512
   hotlinkFeatureImage: false
   defaultBackgroundImage: "img/portfolio-background.svg"
-  defaultSocialImage: "img/og-default.jpg"
+  defaultSocialImage: "img/og-default.png"
   backgroundCanvas: true
 
   header:

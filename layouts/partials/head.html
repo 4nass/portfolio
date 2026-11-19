@@ -33,6 +33,16 @@
   {{ with  .Params.Tags | default .Site.Params.keywords }}
     <meta name="keywords" content="{{ range . }}{{ . }},{{ end }}">
   {{ end }}
+  {{ $featureImage := "" }}
+  {{ $pageImages := .Resources.ByType "image" }}
+  {{ range slice "*featured*" "*cover*" "*thumbnail*" }}
+    {{ if not $featureImage }}
+      {{ $featureImage = $pageImages.GetMatch . }}
+    {{ end }}
+  {{ end }}
+  {{ if and (not $featureImage) (ne .Kind "404") }}
+    <meta name="robots" content="max-image-preview:none">
+  {{ end }}
   {{ with .Site.Params.robots }}
     <meta name="robots" content="{{ . }}">
   {{ end }}
@@ -87,13 +97,6 @@
     <meta name="twitter:description" content="{{ . | plainify }}">
   {{ end }}
   {{/* Use defaultSocialImage if feature image does not exist */}}
-  {{ $featureImage := "" }}
-  {{ $pageImages := .Resources.ByType "image" }}
-  {{ range slice "*featured*" "*cover*" "*thumbnail*" }}
-    {{ if not $featureImage }}
-      {{ $featureImage = $pageImages.GetMatch . }}
-    {{ end }}
-  {{ end }}
   {{ if not $featureImage }}
     {{ with .Site.Params.defaultSocialImage }}
       {{ $socialImage := "" }}
@@ -104,8 +107,10 @@
       {{ end }}
       {{ with $socialImage }}
         <meta name="twitter:image" content="{{ .RelPermalink | absURL }}">
+        <meta name="twitter:image:alt" content="Anass Chahbouni — Identity at scale. Security by design.">
         <meta property="og:image" content="{{ .RelPermalink | absURL }}">
-        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:alt" content="Anass Chahbouni — Identity at scale. Security by design.">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
       {{ end }}
