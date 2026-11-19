@@ -1,35 +1,25 @@
 ---
 title: "À propos"
 layout: "about"
-description: "Ce qui guide mon travail autour de l’identité, de Keycloak et des systèmes que je construis."
-summary: "Ce qui guide mon travail autour de l’identité, de Keycloak et des systèmes que je construis."
+description: "Identité numérique, confiance, ingénierie et open source : les sujets qui guident mon travail."
+summary: "Un aperçu des idées et des projets qui nourrissent mon travail autour de l’identité numérique."
 showDate: false
 showReadingTime: false
 ShowToc: false
 ---
 
-## L’architecte IAM
+## L’architecte des identités
 
-L’identité se remarque rarement quand tout fonctionne. Pourtant, elle décide qui accède à quoi, organise la confiance entre les applications et conditionne l’expérience de chaque utilisateur. C’est à cette frontière entre sécurité, architecture et simplicité d’usage que je travaille.
+L’identité se remarque rarement quand tout fonctionne. Pourtant, elle façonne la confiance entre les personnes, les organisations et les services, ainsi que leur manière d’interagir. Ce qui m’intéresse : concevoir ces mécanismes pour qu’ils soient sûrs, compréhensibles et capables d’évoluer.
 
-Une plateforme IAM bien conçue ne se contente pas de protéger les accès : elle doit aussi rester compréhensible, évolutive et exploitable dans la durée. C’est ce que je cherche à construire avec Keycloak, le SSO et les protocoles d’identité.
+Concrètement, cela passe par l’authentification, la fédération et la gestion des accès, avec des technologies comme Keycloak pour rendre ces relations plus sûres et plus simples à faire évoluer.
 
-## Le consultant
+## L’ingénieur logiciel
 
-J’interviens lorsque les sujets deviennent difficiles à démêler : une plateforme qui évolue mal, une intégration qui atteint ses limites, des parcours d’authentification devenus trop complexes ou des équipes qui souhaitent reprendre la maîtrise de leur IAM.
+J’aime aller de l’architecture au code, puis jusqu’à la plateforme en fonctionnement. Les extensions Keycloak, les protocoles d’identité, Kubernetes, le cloud et l’automatisation me permettent de relier ces différents niveaux.
 
-Mon rôle est d’abord de rendre le problème lisible, puis d’aider à faire les bons choix. Une solution n’est réellement utile que si les équipes la comprennent, peuvent la maintenir et savent pourquoi elle a été conçue ainsi.
-
-## L’ingénieur
-
-Je reste proche du code et de la production. Une architecture n’a de valeur que si elle peut être déployée, observée, mise à jour et dépannée. Keycloak, les protocoles d’identité, le cloud, Kubernetes et l’automatisation permettent de passer du schéma à une plateforme réellement exploitable.
-
-Je privilégie les solutions explicites, documentées et testables — celles qui résistent aux changements, aux incidents et au temps.
+Je privilégie les systèmes explicites, documentés et testables, qui restent exploitables malgré les mises à niveau, les incidents et les changements.
 
 ## Le contributeur open source
 
-Les projets présentés sur ce site prolongent des questions rencontrées sur le terrain. Ils me permettent d’explorer une idée jusqu’au code, de rendre certains problèmes plus faciles à reproduire et de partager des outils utiles à d’autres équipes.
-
-Je contribue également à Keycloak et je publie mes retours techniques sur [mon blog](https://blog.anass.ch/).
-
-Pour parler d’identité, de Keycloak ou d’un problème de sécurité concret, vous pouvez [me contacter](mailto:contact@anass.ch).
+Les projets présentés ici explorent des sujets concrets : gestion des accès, résilience des systèmes d’identité et isolation des sessions. Je contribue aussi au projet Keycloak et je partage mes notes techniques sur [mon blog](https://blog.anass.ch/).

@@ -1,44 +1,44 @@
 ---
 title: "L’identité à l’échelle. La sécurité intégrée."
-description: "Consultant IAM senior et architecte Keycloak, spécialisé dans la conception, la sécurisation et l’industrialisation de plateformes d’identité à grande échelle."
-heroCaption: "Consultant IAM senior indépendant · Architecte Keycloak"
-heroLead: "J’aide les organisations à concevoir, sécuriser et industrialiser leurs plateformes IAM, des premières décisions d’architecture jusqu’à l’exploitation."
+description: "Je conçois des systèmes d’identité numérique sécurisés, au croisement des personnes, des organisations et des services en ligne."
+heroCaption: "Identité numérique · Sécurité · Open source"
+heroLead: "De l’authentification à la fédération, jusqu’aux systèmes qui les portent, j’explore le fonctionnement de l’identité numérique et les moyens de la rendre plus sûre et résiliente."
 heroButtons:
-  - label: "Me contacter"
-    url: "mailto:contact@anass.ch"
-  - label: "Découvrir les projets"
+  - label: "Voir les projets"
     url: "/fr/projects/"
-    style: "outline"
   - label: "Lire le blog"
     url: "https://blog.anass.ch/"
+    style: "outline"
+  - label: "À propos"
+    url: "/fr/about/"
     style: "outline"
 ---
 
 {{< stats >}}
-{{< stat value="6+" label="Ans en IAM" >}}Une expertise complète, de l’architecture à l’exploitation des plateformes IAM.{{< /stat >}}
-{{< stat value="80M+" label="Utilisateurs sécurisés" >}}Des plateformes IAM internes et grand public conçues pour fonctionner à grande échelle.{{< /stat >}}
+{{< stat value="6+" label="Ans dans l’identité numérique" >}}De l’authentification et la fédération à l’exploitation des plateformes.{{< /stat >}}
+{{< stat value="80M+" label="Utilisateurs sécurisés" >}}Sur des plateformes d’identité internes et grand public à grande échelle.{{< /stat >}}
 {{< stat value="4" label="Secteurs d’activité" >}}Santé, services financiers, secteur public et distribution.{{< /stat >}}
 {{< /stats >}}
 
-## Une expertise IAM, de l’architecture à l’exploitation
+## Identité, sécurité et systèmes
 
-J’interviens dans des environnements critiques, souvent répartis entre plusieurs entités et plusieurs fournisseurs cloud. Mon approche relie architecture IAM, Keycloak, SSO/CIAM, Kubernetes, sécurité cloud et pratiques DevSecOps.
+Je m’intéresse à l’identité numérique et aux systèmes qui la rendent possible : protocoles, Keycloak, Kubernetes, cloud et pratiques DevSecOps.
 
 {{< feature-grid >}}
-{{< feature icon="list-check" title="Cadrage et architecture IAM" >}}
-Évaluer l’existant, définir l’architecture cible, construire la trajectoire de migration et éclairer les décisions techniques.
+{{< feature icon="list-check" title="Identité et confiance" >}}
+Authentification, fédération, cycle de vie des identités et relations entre personnes, organisations et services.
 {{< /feature >}}
-{{< feature icon="cloud" title="Intégration et industrialisation" >}}
-Intégrer Keycloak et les sources d’identité, automatiser les déploiements et bâtir des plateformes sûres et observables sur Kubernetes et OpenShift.
+{{< feature icon="cloud" title="Ingénierie de plateformes" >}}
+Keycloak, protocoles d’identité, Kubernetes, plateformes cloud et logiciels qui les relient.
 {{< /feature >}}
-{{< feature icon="shield" title="Expertise Keycloak et exploitation" >}}
-Durcir et étendre Keycloak, analyser les incidents, conduire les montées de version et transmettre les compétences aux équipes internes.
+{{< feature icon="shield" title="Sécurité et résilience" >}}
+Frontières de confiance, durcissement, tests de défaillance et observabilité des systèmes essentiels.
 {{< /feature >}}
 {{< /feature-grid >}}
 
 ## Des projets pour les plateformes d’identité
 
-Des outils nés de besoins concrets : fiabiliser les parcours d’identité, éprouver leur résilience et simplifier la gestion des accès.
+Des projets personnels autour de la gestion des accès, de la résilience des systèmes d’identité et de l’isolation des sessions IdP.
 
 <div class="homepage-project-grid">
 
@@ -47,7 +47,7 @@ Des outils nés de besoins concrets : fiabiliser les parcours d’identité, ép
 Une extension Keycloak légère pour gérer les demandes d’accès en libre-service, leur approbation, le provisionnement et l’audit.
 {{< /feature >}}
 {{< feature hideIcon="true" cardLink="true" title="IAM Chaos" url="https://github.com/4nass/iam-chaos" label="Découvrir le projet" >}}
-Une suite de tests d’acceptation et d’ingénierie du chaos pour éprouver les cycles de vie des identités, la résilience des synchronisations et les environnements IAM/CIAM multi-fournisseurs.
+Une suite de tests d’acceptation et d’ingénierie du chaos pour éprouver les cycles de vie des identités, la résilience des synchronisations et les environnements multi-fournisseurs.
 {{< /feature >}}
 {{< feature hideIcon="true" cardLink="true" title="Identity Multiplexer" url="https://github.com/4nass/idmux-proxy" label="Découvrir le projet" >}}
 Un proxy sidecar léger qui cloisonne plusieurs sessions IdP sur un même domaine SSO.
@@ -56,4 +56,4 @@ Un proxy sidecar léger qui cloisonne plusieurs sessions IdP sur un même domain
 
 </div>
 
-Je partage aussi sur [mon blog](https://blog.anass.ch/) des notes techniques consacrées à l’IAM, à Keycloak, à Linux et à la sécurité défensive.
+Je partage aussi sur [mon blog](https://blog.anass.ch/) des notes techniques consacrées à l’identité, à Keycloak, à Linux et à la sécurité défensive.

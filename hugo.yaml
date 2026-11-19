@@ -97,16 +97,16 @@ languages:
     weight: 1
     title: "Anass Chahbouni"
     params:
-      seoTitle: "Senior IAM consultant & Keycloak architect | Anass Chahbouni"
+      seoTitle: "Digital identity architect & Keycloak engineer | Anass Chahbouni"
       brandName: "Anass Chahbouni"
       displayName: EN
       isoCode: en
-      description: "Senior IAM consultant and Keycloak architect specialising in secure, scalable identity platforms."
+      description: "I build secure digital identity systems and explore how people, services and organisations establish trust online."
       copyright: "© 2024 – { year } Anass CHAHBOUNI"
       author:
         name: "Anass CHAHBOUNI"
-        headline: "Cybersecurity consultant · IAM & Keycloak practitioner"
-        bio: "I build practical, secure identity experiences and share what I learn along the way."
+        headline: "Digital identity · Security · Keycloak"
+        bio: "I explore how people, services and organisations establish identity and trust online, and build systems that support them."
         image: "img/profile.svg"
         imageQuality: 96
         links:
@@ -133,16 +133,16 @@ languages:
     weight: 2
     title: "Anass Chahbouni"
     params:
-      seoTitle: "Consultant IAM & architecte Keycloak | Anass Chahbouni"
+      seoTitle: "Architecte en identité numérique & Keycloak | Anass Chahbouni"
       brandName: "Anass Chahbouni"
       displayName: FR
       isoCode: fr
-      description: "Consultant IAM senior et architecte Keycloak, spécialisé dans la conception, la sécurisation et l’industrialisation de plateformes d’identité à grande échelle."
+      description: "Je conçois des systèmes d’identité numérique sécurisés, au croisement des personnes, des organisations et des services en ligne."
       copyright: "© 2024 – { year } Anass CHAHBOUNI"
       author:
         name: "Anass CHAHBOUNI"
-        headline: "Consultant IAM senior · Architecte Keycloak"
-        bio: "Je conçois et sécurise des plateformes d’identité, puis je partage ici mes projets et mes retours d’expérience."
+        headline: "Identité numérique · Sécurité · Keycloak"
+        bio: "J’explore la manière dont les personnes, les services et les organisations s’identifient et construisent des relations de confiance en ligne."
         image: "img/profile.svg"
         imageQuality: 96
         links:
