@@ -33,21 +33,16 @@
   {{ with  .Params.Tags | default .Site.Params.keywords }}
     <meta name="keywords" content="{{ range . }}{{ . }},{{ end }}">
   {{ end }}
-  {{ $featureImage := "" }}
-  {{ $pageImages := .Resources.ByType "image" }}
-  {{ range slice "*featured*" "*cover*" "*thumbnail*" }}
-    {{ if not $featureImage }}
-      {{ $featureImage = $pageImages.GetMatch . }}
-    {{ end }}
-  {{ end }}
-  {{ if and (not $featureImage) (ne .Kind "404") }}
-    <meta name="robots" content="max-image-preview:none">
-  {{ end }}
   {{ with .Site.Params.robots }}
     <meta name="robots" content="{{ . }}">
   {{ end }}
   {{ with .Params.robots }}
     <meta name="robots" content="{{ . }}">
+  {{ end }}
+  {{ if .IsHome }}
+    <meta name="robots" content="max-image-preview:large">
+  {{ else }}
+    <meta name="robots" content="max-image-preview:none">
   {{ end }}
   {{ if eq .Kind "404" }}
     <meta name="robots" content="noindex">
@@ -89,27 +84,43 @@
     {{ end }}
   {{ end }}
 
-  {{/* Social */}}
-  {{ template "_internal/opengraph.html" . }}
-  <meta name="twitter:card" content="summary_large_image">
+  {{/* Open Graph metadata without automatic per-page images. */}}
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ with or .Site.Title .Site.Params.title | plainify }}
+    <meta property="og:site_name" content="{{ . }}">
+  {{ end }}
+  {{ with or .Title .Site.Title .Site.Params.title | plainify }}
+    <meta property="og:title" content="{{ . }}">
+  {{ end }}
+  <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}">
+  {{ with or .Params.locale .Site.Language.Lang }}
+    <meta property="og:locale" content="{{ replace . "-" "_" }}">
+  {{ end }}
+  {{ if .IsPage }}
+    <meta property="og:type" content="article">
+    {{ with .Section }}<meta property="article:section" content="{{ . }}">{{ end }}
+    {{ $iso8601 := "2006-01-02T15:04:05-07:00" }}
+    {{ with .PublishDate }}<meta property="article:published_time" {{ .Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>{{ end }}
+    {{ with .Lastmod }}<meta property="article:modified_time" {{ .Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>{{ end }}
+    {{ range .GetTerms "tags" | first 6 }}<meta property="article:tag" content="{{ .Page.Title | plainify }}">{{ end }}
+  {{ else }}
+    <meta property="og:type" content="website">
+  {{ end }}
+
+  {{/* Keep Twitter metadata unchanged; only the card type and image vary by page. */}}
+  <meta name="twitter:card" content="{{ if .IsHome }}summary_large_image{{ else }}summary{{ end }}">
   <meta name="twitter:title" content="{{ .Title | plainify | emojify }}">
   {{ with $metaDescription }}
     <meta name="twitter:description" content="{{ . | plainify }}">
   {{ end }}
-  {{/* Use defaultSocialImage if feature image does not exist */}}
-  {{ if not $featureImage }}
-    {{ with .Site.Params.defaultSocialImage }}
-      {{ $socialImage := "" }}
-      {{ if or (strings.HasPrefix . "http:") (strings.HasPrefix . "https:") }}
-        {{ $socialImage = resources.GetRemote . }}
-      {{ else }}
-        {{ $socialImage = resources.Get . }}
-      {{ end }}
+  {{ if .IsHome }}
+    {{ with .Site.Params.homepageSocialImage }}
+      {{ $socialImage := resources.Get . }}
       {{ with $socialImage }}
         <meta name="twitter:image" content="{{ .RelPermalink | absURL }}">
         <meta name="twitter:image:alt" content="Anass Chahbouni — Identity at scale. Security by design.">
         <meta property="og:image" content="{{ .RelPermalink | absURL }}">
-        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:type" content="{{ .MediaType.Type }}">
         <meta property="og:image:alt" content="Anass Chahbouni — Identity at scale. Security by design.">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
