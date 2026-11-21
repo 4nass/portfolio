@@ -8,18 +8,8 @@ showReadingTime: false
 ShowToc: false
 ---
 
-## The identity architect
+I like starting with a question that sounds simple. Who still needs access when they move to another team? What happens to a session when the service that issued it goes offline? Questions like these are what drew me to digital identity.
 
-Identity is rarely the most visible part of a system. Yet it shapes how people, organisations and services establish trust, interact and access what they need. I am interested in the boundaries between security, architecture and the experience of using a system.
+I enjoy following an idea from the architecture diagram to the code and into a running system. For an access decision, I want to be able to explain it to the person it affects, trace it in the logs and reproduce it in a test. I apply that same approach when writing a Keycloak extension, designing a federation or preparing a platform upgrade.
 
-In practice, that means working on authentication, federation and access management, using technologies such as Keycloak to make those relationships secure and adaptable.
-
-## The software engineer
-
-I like working from an architectural idea down to the code and the running platform. Keycloak extensions, identity protocols, Kubernetes, cloud infrastructure and automation are some of the tools I use to connect those layers.
-
-I value systems that are explicit, documented and testable, and that remain operable through upgrades, failures and change.
-
-## The open-source contributor
-
-The projects on this site explore practical questions around access management, identity resilience and session isolation. I also contribute to Keycloak and share technical notes on [my blog](https://blog.anass.ch/).
+My [personal projects](/projects/) give me room to try ideas out, from access approvals to identity systems under failure. I also contribute to Keycloak. On [my blog](https://blog.anass.ch/) I write about what I learn and follow questions that take me further afield, from Linux and infrastructure to technology policy.

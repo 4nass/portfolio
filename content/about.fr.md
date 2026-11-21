@@ -8,18 +8,8 @@ showReadingTime: false
 ShowToc: false
 ---
 
-## L’architecte des identités
+Quand quelqu’un change d’équipe, quels accès doit-il conserver ? Que devient une session quand le service qui l’a ouverte tombe en panne ? Ce sont ces questions, simples en apparence, qui m’ont amené à m’intéresser à l’identité numérique.
 
-L’identité se remarque rarement quand tout fonctionne. Pourtant, elle façonne la confiance entre les personnes, les organisations et les services, ainsi que leur manière d’interagir. Ce qui m’intéresse : concevoir ces mécanismes pour qu’ils soient sûrs, compréhensibles et capables d’évoluer.
+J’aime suivre une idée depuis le schéma d’architecture jusqu’au code et à la plateforme qui le fait tourner. Pour une décision d’accès, je veux pouvoir expliquer à la personne concernée ce qui s’est passé, retrouver cette décision dans les journaux et la reproduire dans un test. C’est la même démarche quand j’écris une extension Keycloak, que je conçois une fédération ou que je prépare une montée de version.
 
-Concrètement, cela passe par l’authentification, la fédération et la gestion des accès, avec des technologies comme Keycloak pour rendre ces relations plus sûres et plus simples à faire évoluer.
-
-## L’ingénieur logiciel
-
-J’aime aller de l’architecture au code, puis jusqu’à la plateforme en fonctionnement. Les extensions Keycloak, les protocoles d’identité, Kubernetes, le cloud et l’automatisation me permettent de relier ces différents niveaux.
-
-Je privilégie les systèmes explicites, documentés et testables, qui restent exploitables malgré les mises à niveau, les incidents et les changements.
-
-## Le contributeur open source
-
-Les projets présentés ici explorent des sujets concrets : gestion des accès, résilience des systèmes d’identité et isolation des sessions. Je contribue aussi au projet Keycloak et je partage mes notes techniques sur [mon blog](https://blog.anass.ch/).
+Mes [projets personnels](/fr/projects/) me donnent l’occasion d’essayer des idées, de l’approbation des accès à la simulation de pannes. Je contribue aussi à Keycloak. Sur [mon blog](https://blog.anass.ch/), je partage ce que j’apprends et j’aborde des sujets qui m’intéressent au-delà de l’identité, comme Linux, l’infrastructure ou la réglementation du numérique.

@@ -138,6 +138,24 @@ header .main-menu > a.site-brand {
 .homepage-project-grid .not-prose > a > article > span {
   align-self: center;
   margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.homepage-writing ul {
+  border-top: 1px solid color-mix(in srgb, var(--color-primary-500) 28%, transparent);
+  list-style: none;
+  padding-inline: 0;
+  text-align: start;
+}
+
+.homepage-writing li {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-primary-500) 28%, transparent);
+  margin: 0;
+  padding: 0.8rem 0;
+}
+
+.homepage-writing a {
+  font-weight: 700;
 }
 
 .projects-showcase {
@@ -174,32 +192,36 @@ header .main-menu > a.site-brand {
   margin: 0;
 }
 
-.projects-showcase__context {
+.projects-showcase__content h2 {
   border-bottom: 1px solid color-mix(in srgb, var(--color-primary-500) 25%, transparent);
-  color: var(--tw-prose-body);
-  display: flex;
-  flex-wrap: wrap;
-  font-size: 0.78rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
   font-weight: 700;
-  gap: 0.55rem;
-  letter-spacing: 0.08em;
-  margin: 3.5rem 0 1.5rem;
-  padding-bottom: 1rem;
-  text-transform: uppercase;
-}
-
-.projects-showcase__context h2 {
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  margin: 0;
-  text-transform: inherit;
+  letter-spacing: -0.025em;
+  margin: 2.75rem 0 1rem;
+  padding-bottom: 0.7rem;
 }
 
 .projects-showcase__github {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.projects-showcase__repository-fallback {
+  border: 1px solid color-mix(in srgb, var(--color-primary-500) 25%, transparent);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+}
+
+.projects-showcase__repository-fallback h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+
+.projects-showcase__repository-fallback a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .projects-showcase__github .github-card-wrapper,
@@ -257,10 +279,6 @@ header .main-menu > a.site-brand {
 
 @media (max-width: 767px) {
   .projects-showcase {
-    margin-top: 2.5rem;
-  }
-
-  .projects-showcase__context {
     margin-top: 2.5rem;
   }
 

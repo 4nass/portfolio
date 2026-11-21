@@ -10,26 +10,10 @@
       {{ end }}
     </header>
 
-    <div class="projects-showcase__context">
-      {{ if eq .Language.Lang "fr" }}
-        <h2>Identité et sécurité</h2>
-        <span aria-hidden="true">·</span>
-        <h2>Ingénierie logicielle</h2>
-        <span aria-hidden="true">·</span>
-        <h2>IA appliquée</h2>
-      {{ else }}
-        <h2>Cybersecurity</h2>
-        <span aria-hidden="true">·</span>
-        <h2>Software engineering</h2>
-        <span aria-hidden="true">·</span>
-        <h2>Experiments</h2>
-      {{ end }}
-    </div>
-
     {{ with .Content }}
-      <section class="projects-showcase__github" aria-label="{{ $.Title }}">
+      <div class="projects-showcase__content">
         {{ . }}
-      </section>
+      </div>
     {{ end }}
   </section>
 {{ end }}

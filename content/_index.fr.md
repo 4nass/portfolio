@@ -16,7 +16,7 @@ heroButtons:
 
 {{< stats >}}
 {{< stat value="6+" label="Ans dans l’identité numérique" >}}De l’authentification et la fédération à l’exploitation des plateformes.{{< /stat >}}
-{{< stat value="80M+" label="Utilisateurs sécurisés" >}}Sur des plateformes d’identité internes et grand public à grande échelle.{{< /stat >}}
+{{< stat value="80M+" label="Utilisateurs des plateformes" >}}Sur les plateformes d’identité pour les salariés et les clients auxquelles j’ai contribué.{{< /stat >}}
 {{< stat value="4" label="Secteurs d’activité" >}}Santé, services financiers, secteur public et distribution.{{< /stat >}}
 {{< /stats >}}
 
@@ -25,13 +25,13 @@ heroButtons:
 Je m’intéresse à l’identité numérique et aux systèmes qui la rendent possible : protocoles, Keycloak, Kubernetes, cloud et pratiques DevSecOps.
 
 {{< feature-grid >}}
-{{< feature icon="list-check" title="Identité et confiance" >}}
+{{< feature icon="list-check" title="Identité et confiance" headingLevel="h3" >}}
 Authentification, fédération, cycle de vie des identités et relations entre personnes, organisations et services.
 {{< /feature >}}
-{{< feature icon="cloud" title="Ingénierie de plateformes" >}}
+{{< feature icon="cloud" title="Ingénierie de plateformes" headingLevel="h3" >}}
 Keycloak, protocoles d’identité, Kubernetes, plateformes cloud et logiciels qui les relient.
 {{< /feature >}}
-{{< feature icon="shield" title="Sécurité et résilience" >}}
+{{< feature icon="shield" title="Sécurité et résilience" headingLevel="h3" >}}
 Frontières de confiance, durcissement, tests de défaillance et observabilité des systèmes essentiels.
 {{< /feature >}}
 {{< /feature-grid >}}
@@ -43,17 +43,29 @@ Des projets personnels autour de la gestion des accès, de la résilience des sy
 <div class="homepage-project-grid">
 
 {{< feature-grid >}}
-{{< feature hideIcon="true" cardLink="true" title="Keycloak Access Requests" url="https://github.com/4nass/keycloak-access-requests" label="Découvrir le projet" >}}
-Une extension Keycloak légère pour gérer les demandes d’accès en libre-service, leur approbation, le provisionnement et l’audit.
+{{< feature hideIcon="true" cardLink="true" headingLevel="h3" title="Keycloak Access Requests" url="https://github.com/4nass/keycloak-access-requests" label="Découvrir le projet" >}}
+Demander un rôle ou un groupe dans Keycloak, le faire approuver et garder une trace des décisions. Une démo Docker Compose est fournie.
 {{< /feature >}}
-{{< feature hideIcon="true" cardLink="true" title="IAM Chaos" url="https://github.com/4nass/iam-chaos" label="Découvrir le projet" >}}
-Une suite de tests d’acceptation et d’ingénierie du chaos pour éprouver les cycles de vie des identités, la résilience des synchronisations et les environnements multi-fournisseurs.
+{{< feature hideIcon="true" cardLink="true" headingLevel="h3" title="IAM Chaos" url="https://github.com/4nass/iam-chaos" label="Découvrir le projet" >}}
+Tester ce qu’il advient du cycle de vie des identités et de leur synchronisation lorsqu’un fournisseur tombe en panne.
 {{< /feature >}}
-{{< feature hideIcon="true" cardLink="true" title="Identity Multiplexer" url="https://github.com/4nass/idmux-proxy" label="Découvrir le projet" >}}
-Un proxy sidecar léger qui cloisonne plusieurs sessions IdP sur un même domaine SSO.
+{{< feature hideIcon="true" cardLink="true" headingLevel="h3" title="Identity Multiplexer" url="https://github.com/4nass/idmux-proxy" label="Découvrir le projet" >}}
+Un proxy qui permet de partager un même domaine SSO entre plusieurs fournisseurs d’identité tout en gardant leurs sessions isolées.
 {{< /feature >}}
 {{< /feature-grid >}}
 
 </div>
 
-Je partage aussi sur [mon blog](https://blog.anass.ch/) des notes techniques consacrées à l’identité, à Keycloak, à Linux et à la sécurité défensive.
+## Sur le blog
+
+Articles en anglais.
+
+<div class="homepage-writing">
+
+- [Ce que Java4Shell implique pour Java et Keycloak](https://blog.anass.ch/posts/cve/2026-114938/)
+- [AI Act et compétitivité européenne](https://blog.anass.ch/posts/eu_ai_act_competitiveness/)
+- [Pourquoi il faut corriger Keycloak plus vite](https://blog.anass.ch/posts/keycloak_patch_window_zero_day_clock/)
+
+</div>
+
+[Voir tous les articles](https://blog.anass.ch/posts/)
