@@ -1,0 +1,34 @@
+{{ $page := .page }}
+{{ $notebook := $page.Site.GetPage "/notebook" }}
+{{ $projects := $page.Site.GetPage "/projects" }}
+{{ $entries := partial "notebook/pages.html" $page }}
+{{ if .projectsOnly }}{{ $entries = where $entries "Params.format" "project" }}{{ end }}
+<header class="page-heading">
+  <h1>{{ $notebook.Title }}</h1>
+  <p>{{ $notebook.Description }}</p>
+</header>
+<div class="format-picker">
+  <button class="format-toggle" type="button" aria-expanded="false" aria-controls="notebook-formats" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>
+    {{ i18n "filterButton" }}
+    <span class="format-selection">{{ i18n (cond .projectsOnly "projects" "all") }}</span>
+    <svg class="format-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <nav id="notebook-formats" class="format-nav" aria-label="{{ i18n "notebookFormats" }}">
+    <a href="{{ $notebook.RelPermalink }}"{{ if not .projectsOnly }} aria-current="page" data-default-filter{{ end }}>{{ i18n "all" }}</a>
+    <a href="{{ $projects.RelPermalink }}"{{ if .projectsOnly }} aria-current="page"{{ end }}>{{ i18n "projects" }}</a>
+    {{ range (slice (dict "key" "video" "label" "videos") (dict "key" "article" "label" "articles") (dict "key" "note" "label" "notes")) }}
+      <a href="{{ $notebook.RelPermalink }}?type={{ .key }}" data-format-link="{{ .key }}" hidden>{{ i18n .label }}</a>
+    {{ end }}
+  </nav>
+</div>
+<ol class="entry-list" data-notebook-view="{{ $page.RelPermalink }}"{{ if not .projectsOnly }} data-filter-list{{ end }}>
+  {{ range $entries }}
+    <li data-format="{{ .Params.format | default "note" }}">
+      {{ partial "notebook/row.html" (dict "page" . "level" 2 "preview" true) }}
+    </li>
+  {{ end }}
+</ol>
+<p class="empty-state" data-empty-filter{{ if $entries }} hidden{{ end }}>
+  {{ if or .projectsOnly $entries }}{{ i18n "noEntries" }}{{ else }}{{ i18n "noNotebookEntries" }}{{ end }}
+</p>

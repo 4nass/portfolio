@@ -1,0 +1,23 @@
+{{ define "main" }}
+  {{ $notebook := .Site.GetPage "/notebook" }}
+  {{ $hasRepository := and (eq .Params.format "project") .Params.repository }}
+  {{ $returnPaths := slice }}
+  {{ range .Site.Home.AllTranslations }}
+    {{ $returnPaths = $returnPaths | append (.Site.GetPage "/notebook").RelPermalink (.Site.GetPage "/projects").RelPermalink }}
+  {{ end }}
+  <article class="standalone note-detail">
+    <a class="back-link" href="{{ $notebook.RelPermalink }}" data-notebook-return="{{ delimit $returnPaths " " }}"><span aria-hidden="true">←</span> {{ i18n "backToNotebook" }}</a>
+    <header class="page-heading">
+      {{ partial "notebook/meta.html" . }}
+      <h1>{{ .Title }}</h1>
+    </header>
+    {{ with .Description }}<p class="entry-description">{{ . }}</p>{{ end }}
+    {{ if not $hasRepository }}
+      {{ partial "notebook/preview.html" (dict "page" . "detail" true) }}
+    {{ end }}
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    {{ if $hasRepository }}
+      {{ partial "notebook/project-card.html" . }}
+    {{ end }}
+  </article>
+{{ end }}

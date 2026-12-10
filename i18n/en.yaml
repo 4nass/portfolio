@@ -1,0 +1,34 @@
+about: About
+all: All
+article: Article
+articles: Articles
+backToNotebook: Back to Notebook
+blog: Blog
+changeLanguage: Change language
+externalLink: Visit source
+filterButton: Filter
+githubForks: forks
+githubStars: stars
+goToNotebook: View the Notebook
+goToProjects: View projects
+home: Home
+language: Language
+latest: Recent entries
+missing: This page could not be found.
+navigation: Main navigation
+noEntries: There are no entries in this format yet.
+noNotebookEntries: The Notebook is empty for now.
+note: Note
+notes: Notes
+notebookFormats: Filter by format
+playVideo: Play on this page
+project: Project
+projects: Projects
+repository: View repository on GitHub
+returnHome: Back to home
+skip: Skip to content
+theme: Dark appearance
+video: Video
+videos: Videos
+watchVideo: Watch video
+watchOnYouTube: Watch on YouTube

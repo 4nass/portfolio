@@ -1,0 +1,71 @@
+{{ $detail := .detail }}
+{{ with .page }}
+{{ $format := .Params.format | default "note" }}
+{{ $image := .Params.previewImage }}
+{{ $alt := .Params.previewImageAlt | default "" }}
+{{ $url := .Params.sourceURL }}
+{{ $youtube := "" }}
+{{ if and (eq $format "video") .Params.youtubeID }}
+  {{ if findRE "^[A-Za-z0-9_-]{11}$" .Params.youtubeID }}
+    {{ $youtube = .Params.youtubeID }}
+    {{ $url = $url | default (printf "https://www.youtube.com/watch?v=%s" $youtube) }}
+  {{ end }}
+{{ end }}
+{{ if and (eq $format "video") (not $detail) }}
+  {{ if $image }}
+    <div class="media-preview">
+      {{ if $url }}
+        {{ $label := cond (ne $youtube "") (i18n "watchOnYouTube") (i18n "watchVideo") }}
+        <a class="video-thumbnail-link" href="{{ $url }}" aria-label="{{ $label }} – {{ .Title }}">
+          <img class="video-thumbnail" src="{{ $image | relURL }}" alt="{{ $alt }}" loading="lazy">
+        </a>
+      {{ else }}
+        <img class="video-thumbnail" src="{{ $image | relURL }}" alt="{{ $alt }}" loading="lazy">
+      {{ end }}
+    </div>
+  {{ end }}
+{{ else if and (eq $format "project") .Params.repository }}
+  {{ $repository := .Params.repository }}
+  <a class="repository-preview" href="https://github.com/{{ $repository }}" title="{{ i18n "repository" }}">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.93c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.5-1.3-1.24-1.65-1.24-1.65-1.03-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.4-1.22.72-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.1 1.15a10.84 10.84 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.54.23 2.68.11 2.96.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.41.36.77 1.05.77 2.13v3.15c0 .3.21.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+    <span>{{ $repository }}</span>
+    <span class="repository-arrow" aria-hidden="true">↗</span>
+  </a>
+{{ else if and (eq $format "article") $url }}
+  <div class="media-preview" lang="{{ .Language.Lang }}">
+    <a class="article-preview" href="{{ $url }}">
+      {{ with $image }}
+        <img class="article-preview-image" src="{{ . | relURL }}" alt="{{ $alt }}" loading="lazy" referrerpolicy="no-referrer">
+      {{ end }}
+      <span class="article-preview-body">
+        <span class="article-preview-source">{{ .Params.source | default (i18n "externalLink") }}</span>
+        <strong class="article-preview-title">{{ .Params.sourceTitle | default .Title }}</strong>
+      </span>
+      <span class="article-preview-arrow" aria-hidden="true">↗</span>
+    </a>
+    {{ if and $image .Params.previewImageCredit }}
+      {{ $credit := .Params.previewImageCredit }}
+      <small class="article-preview-credit">
+        {{ with .Params.previewImageSource }}<a href="{{ . }}">{{ $credit }}</a>{{ else }}{{ $credit }}{{ end }}
+      </small>
+    {{ end }}
+  </div>
+{{ else if and (eq $format "video") $url }}
+  <div class="media-preview">
+    {{ if $youtube }}
+      <div class="video-player" data-video-title="{{ .Title }}">
+        {{ with $image }}<img src="{{ . | relURL }}" alt="{{ $alt }}" loading="lazy">{{ end }}
+        <button class="video-play" type="button" data-youtube="{{ $youtube }}" aria-label="{{ i18n "playVideo" }} – {{ .Title }}" hidden>
+          <span aria-hidden="true">▶</span> {{ i18n "playVideo" }}
+        </button>
+      </div>
+    {{ else }}
+      {{ with $image }}<img src="{{ . | relURL }}" alt="{{ $alt }}" loading="lazy">{{ end }}
+    {{ end }}
+    <a class="accent-link" href="{{ $url }}">
+      {{ with .Params.source }}{{ . }}{{ else }}{{ i18n "watchVideo" }}{{ end }}
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+{{ end }}
+{{ end }}

@@ -1,0 +1,105 @@
+{{ $notebook := .Site.GetPage "/notebook" }}
+{{ $about := .Site.GetPage "/about" }}
+{{ $inNotebook := or (eq .Section "notebook") (and (eq .Section "projects") .IsSection) }}
+{{ $languageNames := dict "en" "English" "fr" "Français" }}
+<header class="site-header">
+  <div class="site-width header-inner">
+    <a class="signature" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+    <nav aria-label="{{ i18n "navigation" }}" class="primary-nav">
+      <a class="mobile-home" href="{{ .Site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5.5 8.5V21h13V8.5M10 21v-6h4v6"/></svg></span>
+        {{ i18n "home" }}
+      </a>
+      <a href="{{ $notebook.RelPermalink }}"{{ if eq .RelPermalink $notebook.RelPermalink }} aria-current="page"{{ else if $inNotebook }} aria-current="true"{{ end }}>
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v14m0-14C9.5 4.5 6.5 4 3.5 5v14c3-1 6-.5 8.5 1 2.5-1.5 5.5-2 8.5-1V5c-3-1-6-.5-8.5 1Z"/></svg></span>
+        {{ $notebook.Title }}
+      </a>
+      <a href="{{ $about.RelPermalink }}"{{ if eq .RelPermalink $about.RelPermalink }} aria-current="page"{{ end }}>
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-1a7 7 0 0 1 14 0v1"/></svg></span>
+        {{ i18n "about" }}
+      </a>
+      <a href="{{ .Site.Params.blogURL }}">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 4.5H20v6.5m0-6.5-8.5 8.5m7 0v7h-14v-14h7"/></svg></span>
+        <span>{{ i18n "blog" }} <span class="external-arrow" aria-hidden="true">↗</span></span>
+      </a>
+    </nav>
+    <div class="header-tools">
+      <details class="language-switch">
+        <summary class="language-toggle" aria-label="{{ i18n "changeLanguage" }}" title="{{ i18n "changeLanguage" }}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 5h12M7.5 2v3M11.5 5c-.7 5.1-3.3 9.1-8.5 12M5 8c1.2 2.8 3.1 5.2 6 7m2 6 4-9 4 9m-6.6-3h5.2"/>
+          </svg>
+        </summary>
+        <nav class="language-nav" aria-label="{{ i18n "language" }}">
+          {{ range sort .Site.Home.AllTranslations "Language.Lang" }}
+            {{ $language := .Language.Lang }}
+            {{ $name := index $languageNames $language }}
+            {{ if eq $language $.Language.Lang }}
+              <span lang="{{ $language }}" aria-current="true">{{ $name }} <span aria-hidden="true">✓</span></span>
+            {{ else }}
+              {{ $target := . }}
+              {{ $translations := where $.Translations "Language.Lang" $language }}
+              {{ $label := $name }}
+              {{ if $translations }}
+                {{ $target = index $translations 0 }}
+              {{ else if $inNotebook }}
+                {{ $target = .Site.GetPage "/notebook" }}
+                {{ $label = printf "%s · %s" $label $target.Title }}
+              {{ end }}
+              {{ $destination := $target.RelPermalink }}
+              {{ if and (eq $language "en") $target.IsHome }}
+                {{ $destination = printf "%s?lang=en" $destination }}
+              {{ end }}
+              <a href="{{ $destination }}" hreflang="{{ $language }}" lang="{{ $language }}" aria-label="{{ $label }}"{{ if $translations }} data-language-link{{ end }}>{{ $name }}</a>
+            {{ end }}
+          {{ end }}
+        </nav>
+      </details>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="{{ i18n "theme" }}" title="{{ i18n "theme" }}" disabled>
+        <span class="moon" aria-hidden="true">{{ partial "site-icon.html" "moon" }}</span>
+        <span class="sun" aria-hidden="true">{{ partial "site-icon.html" "sun" }}</span>
+      </button>
+      <script>
+        (() => {
+          const root = document.documentElement;
+          const toggle = document.currentScript.previousElementSibling;
+          const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+          function applyTheme(appearance) {
+            root.dataset.theme = appearance;
+            toggle.setAttribute("aria-pressed", String(appearance === "dark"));
+          }
+          applyTheme(root.dataset.themePreference || (systemTheme.matches ? "dark" : "light"));
+          systemTheme.addEventListener("change", ({ matches }) => {
+            if (!root.dataset.themePreference) applyTheme(matches ? "dark" : "light");
+          });
+          toggle.addEventListener("click", () => {
+            const appearance = root.dataset.theme === "dark" ? "light" : "dark";
+            root.dataset.themePreference = appearance;
+            applyTheme(appearance);
+            try {
+              localStorage.setItem("appearance", appearance);
+            } catch {}
+          });
+          toggle.disabled = false;
+
+          const languageSwitch = toggle.parentElement.querySelector(".language-switch");
+          languageSwitch.addEventListener("click", (event) => {
+            const choice = event.target.closest("a[hreflang]");
+            if (choice) {
+              try { localStorage.setItem("site-language", choice.hreflang); } catch {}
+            }
+          });
+          languageSwitch.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && languageSwitch.open) {
+              languageSwitch.open = false;
+              languageSwitch.querySelector("summary").focus();
+            }
+          });
+          document.addEventListener("pointerdown", (event) => {
+            if (languageSwitch.open && !languageSwitch.contains(event.target)) languageSwitch.open = false;
+          });
+        })();
+      </script>
+    </div>
+  </div>
+</header>

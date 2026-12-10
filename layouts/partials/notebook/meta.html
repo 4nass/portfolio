@@ -1,0 +1,7 @@
+<p class="entry-meta">
+  {{ if not .Date.IsZero }}
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format ":date_medium" .Date }}</time>
+  {{ end }}
+  <span class="entry-kind">{{ i18n (.Params.format | default "note") }}</span>
+  <span class="entry-language">{{ upper .Language.Lang }}</span>
+</p>

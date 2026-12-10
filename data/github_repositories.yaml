@@ -1,0 +1,21 @@
+# Public GitHub REST API snapshot from 2026-11-22, used when the API is unavailable.
+4nass/keycloak-access-requests:
+  description: Lightweight Keycloak extension for self-service access requests, approval, provisioning, and audit.
+  language: Java
+  stargazers_count: 4
+  forks_count: 0
+4nass/iam-chaos:
+  description: An IAM/CIAM chaos engineering and acceptance test suite for identity lifecycle, synchronization resilience, edge cases, and multi-provider testing.
+  language: Python
+  stargazers_count: 0
+  forks_count: 0
+4nass/idmux-proxy:
+  description: Secure and lightweight sidecar proxy for multiple IdP sessions behind one SSO domain.
+  language: Go
+  stargazers_count: 0
+  forks_count: 0
+4nass/ai-platform:
+  description: Personal AI software-engineering control plane for context, provider routing, token budgets, isolated Git worktrees, approvals, audit and REST/SSE.
+  language: Python
+  stargazers_count: 0
+  forks_count: 0

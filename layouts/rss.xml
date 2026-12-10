@@ -1,0 +1,22 @@
+{{- $entries := partial "notebook/pages.html" . -}}
+{{- if eq .Section "projects" }}{{ $entries = where $entries "Params.format" "project" }}{{ end -}}
+{{- $feed := .OutputFormats.Get "rss" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ .Description | default .Site.Params.description }}</description>
+    <language>{{ .Language.Lang }}</language>
+    <atom:link href="{{ $feed.Permalink }}" rel="self" type="application/rss+xml" />
+    {{ range $entries }}
+      <item>
+        <title>{{ .Title }}</title>
+        <link>{{ .Permalink }}</link>
+        <guid>{{ .Permalink }}</guid>
+        {{ if not .Date.IsZero }}<pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>{{ end }}
+        <description>{{ .Description | default (.Summary | plainify) }}</description>
+      </item>
+    {{ end }}
+  </channel>
+</rss>

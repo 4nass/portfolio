@@ -1,9 +1,0 @@
-{{- $repo := .Get "repo" -}}
-{{- if strings.TrimSpace .Inner -}}
-  {{- .Inner -}}
-{{- else -}}
-  <div class="projects-showcase__repository-fallback">
-    <h3><a href="https://github.com/{{ $repo }}">{{ .Get "title" }}</a></h3>
-    <span>{{ $repo }}</span>
-  </div>
-{{- end -}}

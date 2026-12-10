@@ -1,63 +1,57 @@
 # anass.ch
 
-Source for my bilingual portfolio. It is built with [Hugo](https://gohugo.io/) and [Blowfish](https://blowfish.page/). My blog is deployed separately at [blog.anass.ch](https://blog.anass.ch/).
-
-## Requirements
-
-- Hugo Extended `0.162.0` or later
+My bilingual personal site and notebook. I use it to share projects, articles, videos and notes. My technical cybersecurity writing is on [blog.anass.ch](https://blog.anass.ch/).
 
 ## Run locally
 
-Clone the repository with its theme:
+I use [Hugo](https://gohugo.io/) with layouts in this repository. The current build is verified with Hugo 0.165.0.
 
-```bash
-git clone --recurse-submodules https://github.com/4nass/portfolio.git
-cd portfolio
+```sh
 hugo server
 ```
 
-If the repository is already cloned:
+## Publish in the Notebook
 
-```bash
-git submodule update --init --recursive
-hugo server
+Create one Markdown file in `content/notebook/`. Use the `.md` suffix for English and `.fr.md` for French. Both versions of the Notebook show every entry in its original language. The filename forms its permanent URL, so keep it when editing an existing entry.
+
+Use the original publication date for linked articles and the GitHub repository creation date for projects.
+
+```markdown
+---
+title: "Something I want to keep"
+date: 2026-11-22
+format: note
+description: "A short introduction for the Notebook."
+---
+
+My reflections go here.
 ```
 
-## Project structure
+| Format | Fields for the preview |
+| --- | --- |
+| `project` | `repository` with the GitHub owner and repository name |
+| `video` | `youtubeID` for an inline YouTube video, or `sourceURL` for a link to another provider |
+| `article` | `sourceURL` and `source` for the publication’s name, with an optional `sourceTitle` for the original headline |
+| `note` | `description` for the feed and Markdown for the full text |
 
-- `content/`: bilingual pages, introduction and projects;
-- `assets/css/custom.css`: typography, animated background, cards and visual refinements;
-- `assets/img/`: profile image, Open Graph card and portfolio assets;
-- `layouts/`: local Hugo overrides for the homepage, About, Projects, header, SEO, sitemap and robots;
-- `static/`: favicon and other static assets;
-- `themes/blowfish/`: the Blowfish theme, tracked as a Git submodule.
+Share quotes as notes using a Markdown blockquote (`>`), followed by the attribution and a link to the source when available.
 
-## Theme customisation
+Article and video entries can have a `previewImage` and a matching `previewImageAlt`. Put local preview files under `static/` and use paths such as `images/reading.webp`. The `description` field is a place for a short summary or a personal takeaway. The Markdown body is optional for entries that already have enough context in their preview.
 
-I use Hugo’s override mechanism for site-specific changes: files in `layouts/`, `assets/` and `static/` take precedence over the corresponding theme files.
+The article preview links to the source. Add `previewImageCredit` and `previewImageSource` to credit an illustration below the card.
 
-These overrides cover:
+The video thumbnail in the Notebook opens the original video. The entry’s own page has the inline player for YouTube videos.
 
-- visual identity: Bricolage Grotesque, a Caveat signature, a light default theme, animated background and favicon;
-- the homepage, About and Projects pages;
-- GitHub cards and repository links;
-- SEO: titles, descriptions, Open Graph, JSON-LD, `hreflang`, sitemap and `robots.txt`.
+The homepages feature the three most recent entries. The full Notebook is at `/notebook/` and `/fr/carnet/`. The existing `/projects/` and `/fr/projects/` URLs show the project filter.
 
-After a major Blowfish update, I check the overrides in `layouts/` and generate a production build before deploying.
-
-## Update Blowfish
-
-```bash
-git submodule update --remote --merge themes/blowfish
-hugo --environment production --minify
-```
-
-Then review the local rendering, especially the header, About and Projects pages, and the SEO metadata.
+The GitHub card on each project’s own page reads public repository metadata at build time. `data/github_repositories.yaml` supplies the last recorded metadata when the API is unavailable.
 
 ## Production build
 
-```bash
+```sh
 hugo --environment production --minify
 ```
 
-Hugo generates `robots.txt`, which references the root sitemap: `https://anass.ch/sitemap.xml`.
+Hugo generates the site in `public/`, including the sitemap index and `robots.txt`.
+
+The appearance and footer icons are from [Font Awesome Free by Fonticons, Inc.](https://github.com/FortAwesome/Font-Awesome/blob/6.x/LICENSE.txt), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,0 +1,13 @@
+{{- $items := slice -}}
+{{- $pages := .Site.Pages -}}
+{{- range .Site.Home.AllTranslations -}}
+  {{- if ne .Language.Lang $.Language.Lang -}}
+    {{- $pages = $pages | append (where .Site.RegularPages "Section" "notebook") -}}
+  {{- end -}}
+{{- end -}}
+{{- range $pages -}}
+  {{- if not (or .Sitemap.Disable (in .Params.robots "noindex")) -}}
+    {{- $items = $items | append (dict "title" .Title "summary" (.Description | default .Site.Params.description) "content" .Plain "permalink" .RelPermalink "section" .Section "type" .Type) -}}
+  {{- end -}}
+{{- end -}}
+{{- $items | jsonify -}}

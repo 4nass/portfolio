@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ .Language.Lang }}">
+  {{ partial "head.html" . }}
+  <body>
+    <a class="skip-link" href="#content">{{ i18n "skip" }}</a>
+    {{ partial "site-header.html" . }}
+    <main id="content" class="site-width">
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer class="site-width site-footer">
+      <small>© 2024{{ if gt now.Year 2024 }}–{{ now.Year }}{{ end }} Anass CHAHBOUNI</small>
+      <ul class="footer-links">
+        {{ $profiles := hugo.Sites.Default.Params.profiles }}
+        {{ range $name := slice "GitHub" "Keybase" "LinkedIn" }}
+          {{ $icon := lower $name }}
+          {{ with index $profiles $icon }}
+            <li><a href="{{ . }}" aria-label="{{ $name }}" title="{{ $name }}"><span aria-hidden="true">{{ partial "site-icon.html" $icon }}</span></a></li>
+          {{ end }}
+        {{ end }}
+      </ul>
+    </footer>
+  </body>
+</html>

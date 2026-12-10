@@ -1,38 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
-  <title id="title">Anass Chahbouni — Identity at scale. Security by design.</title>
-  <desc id="description">Digital identity, security and open-source engineering.</desc>
-  <defs>
-    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#06111d" />
-      <stop offset="0.55" stop-color="#0a1b2b" />
-      <stop offset="1" stop-color="#071420" />
-    </linearGradient>
-    <radialGradient id="glow">
-      <stop offset="0" stop-color="#0d9488" stop-opacity="0.42" />
-      <stop offset="1" stop-color="#0d9488" stop-opacity="0" />
-    </radialGradient>
-    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
-      <path d="M56 0H0V56" fill="none" stroke="#7dd3c7" stroke-opacity="0.07" stroke-width="1" />
-    </pattern>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#5eead4" />
-      <stop offset="1" stop-color="#99f6e4" />
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#background)" />
-  <rect width="1200" height="630" fill="url(#grid)" />
-  <ellipse cx="600" cy="260" rx="470" ry="350" fill="url(#glow)" />
-  <path d="M0 525C245 445 373 634 642 526s374-150 558-71" fill="none" stroke="#2dd4bf" stroke-opacity="0.12" stroke-width="2" />
-  <rect x="24" y="24" width="1152" height="582" rx="28" fill="none" stroke="#a5f3ec" stroke-opacity="0.16" />
-  <g text-anchor="middle" font-family="Arial, Helvetica, sans-serif">
-    <rect x="536" y="70" width="128" height="128" rx="34" fill="#0b2432" stroke="#2dd4bf" stroke-opacity="0.56" stroke-width="2" />
-    <text x="600" y="156" fill="#f8fafc" font-size="57" font-weight="700" letter-spacing="-5">AC</text>
-    <circle cx="647" cy="96" r="5" fill="#5eead4" />
-    <text x="600" y="278" fill="#ccfbf1" font-size="19" font-weight="700" letter-spacing="4">DIGITAL IDENTITY · SECURITY · OPEN SOURCE</text>
-    <text x="600" y="366" fill="#f8fafc" font-size="62" font-weight="700" letter-spacing="-2">Identity at scale.</text>
-    <text x="600" y="438" fill="#f8fafc" font-size="62" font-weight="700" letter-spacing="-2">Security by design.</text>
-    <rect x="552" y="480" width="96" height="3" rx="1.5" fill="url(#accent)" />
-    <text x="600" y="535" fill="#b7c8d5" font-size="27" font-weight="600">Anass Chahbouni</text>
-    <text x="600" y="572" fill="#77dcca" font-size="18" letter-spacing="2">ANASS.CH</text>
-  </g>
+  <title id="title">An open notebook</title>
+  <desc id="description">An open notebook, signed Anass Chahbouni, on a pale green background.</desc>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("../../static/fonts/BricolageGrotesque-Bold.woff2") format("woff2");
+      font-weight: 700;
+    }
+    @font-face {
+      font-family: Caveat;
+      src: url("../../static/fonts/Caveat-Variable.woff2") format("woff2");
+      font-weight: 400 700;
+    }
+  </style>
+  <rect width="1200" height="630" fill="#f7fafb" />
+  <rect x="40" y="40" width="1120" height="550" rx="24" fill="#e3f1ef" stroke="#cddfdf" />
+  <path d="M104 179h992M790 256h306m-306 58h306m-306 58h306m-306 58h306m-306 58h306"
+        stroke="#bfd9d5" stroke-width="2" aria-hidden="true" />
+  <text x="104" y="139" fill="#0b1720" font-family="Caveat, cursive" font-size="58" font-weight="700" letter-spacing="-1.8">Anass Chahbouni</text>
+  <text x="100" y="331" fill="#0b1720" font-family="Bricolage Grotesque, sans-serif" font-size="122" font-weight="700" letter-spacing="-6">An open <tspan x="100" y="446" fill="#0f625b">notebook</tspan></text>
+  <text x="106" y="527" fill="#50616a" font-family="Bricolage Grotesque, sans-serif" font-size="24" font-weight="700">anass.ch</text>
 </svg>

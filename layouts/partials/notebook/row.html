@@ -1,0 +1,21 @@
+{{ $entry := .page }}
+<article class="entry-row">
+  {{ partial "notebook/meta.html" $entry }}
+  <div class="entry-body">
+    <div class="entry-summary">
+      {{ if eq .level 3 }}
+        <h3 lang="{{ $entry.Language.Lang }}"><a href="{{ $entry.RelPermalink }}">{{ $entry.Title }}</a></h3>
+      {{ else }}
+        <h2 lang="{{ $entry.Language.Lang }}"><a href="{{ $entry.RelPermalink }}" data-notebook-entry>{{ $entry.Title }}</a></h2>
+      {{ end }}
+      {{ with $entry.Description }}
+        <p class="entry-description" lang="{{ $entry.Language.Lang }}">{{ . }}</p>
+      {{ else }}
+        {{ if eq $entry.Params.format "note" }}
+          {{ with $entry.Summary }}<p class="entry-description" lang="{{ $entry.Language.Lang }}">{{ . | plainify }}</p>{{ end }}
+        {{ end }}
+      {{ end }}
+    </div>
+    {{ if .preview }}{{ partial "notebook/preview.html" (dict "page" $entry) }}{{ end }}
+  </div>
+</article>

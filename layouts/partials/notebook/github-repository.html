@@ -1,0 +1,19 @@
+{{- $name := . -}}
+{{- $metadata := dict -}}
+{{- with hugo.Data.github_repositories -}}
+  {{- $metadata = index . $name | default dict -}}
+{{- end -}}
+{{- $endpoint := printf "https://api.github.com/repos/%s" $name -}}
+{{- $options := dict "timeout" "3s" "headers" (dict "Accept" "application/vnd.github+json") -}}
+{{- with try (resources.GetRemote $endpoint $options) -}}
+  {{- with .Value -}}
+    {{- with try (transform.Unmarshal .) -}}
+      {{- with .Value -}}
+        {{- if and (not .private) (eq (lower (.full_name | default "")) (lower $name)) -}}
+          {{- $metadata = . -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $metadata -}}

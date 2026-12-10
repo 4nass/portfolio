@@ -1,304 +1,89 @@
+{{ $title := printf "%s | %s" .Title .Site.Title }}
+{{ if .IsHome }}{{ $title = .Title }}{{ end }}
+{{ $description := .Description | default .Site.Params.description | plainify }}
+{{ $homepageShare := dict }}
+{{ if .IsHome }}{{ $homepageShare = .Site.Params.homepageSocial }}{{ end }}
+{{ $shareTitle := $homepageShare.title | default $title }}
+{{ $shareDescription := $homepageShare.description | default $description }}
+{{ $isArticle := and .IsPage (ne .Layout "about") }}
+{{ $robots := "max-image-preview:none" }}
+{{ if .IsHome }}{{ $robots = "max-image-preview:large" }}{{ end }}
+{{ with .Params.robots }}{{ $robots = printf "%s, %s" . $robots }}{{ end }}
+{{ if eq .Kind "404" }}{{ $robots = "noindex, max-image-preview:none" }}{{ end }}
 <head>
   <meta charset="utf-8">
-  {{ with .Site.Language.Params.htmlCode | default .Site.Language.Lang }}
-    <meta http-equiv="content-language" content="{{ . }}">
-  {{ end }}
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <meta name="theme-color">
-
-  {{/* Keep the site name short while retaining a descriptive SEO title on the homepage. */}}
-  {{ $siteName := .Site.Params.brandName | default .Site.Title }}
-  {{ $documentTitle := .Site.Params.seoTitle | default .Site.Title }}
-  {{ if not .IsHome }}
-    {{ $documentTitle = printf "%s | %s" (.Title | plainify) $siteName }}
-  {{ end }}
-  <title>{{ $documentTitle | emojify }}</title>
-  <meta name="title" content="{{ $documentTitle | emojify }}">
-
-  {{/* Metadata */}}
-  {{ $metaDescriptionOrder := .Site.Params.seo.metaDescriptionOrder | default (slice "summary" "description" "site") }}
-  {{ $metaDescriptionSources := dict
-    "summary" .Params.Summary
-    "description" .Params.Description
-    "site" .Site.Params.description
-  }}
-  {{ $metaDescription := "" }}
-  {{ range $metaDescriptionOrder }}
-    {{ $metaDescription = $metaDescription | default (index $metaDescriptionSources (lower .)) }}
-  {{ end }}
-  {{ with $metaDescription }}
-    <meta name="description" content="{{ . | plainify }}">
-  {{ end }}
-  {{ with  .Params.Tags | default .Site.Params.keywords }}
-    <meta name="keywords" content="{{ range . }}{{ . }},{{ end }}">
-  {{ end }}
-  {{ with .Site.Params.robots }}
-    <meta name="robots" content="{{ . }}">
-  {{ end }}
-  {{ with .Params.robots }}
-    <meta name="robots" content="{{ . }}">
-  {{ end }}
-  {{ if .IsHome }}
-    <meta name="robots" content="max-image-preview:large">
-  {{ else }}
-    <meta name="robots" content="max-image-preview:none">
-  {{ end }}
-  {{ if eq .Kind "404" }}
-    <meta name="robots" content="noindex">
-  {{ end }}
-  <link rel="canonical" href="{{ .Permalink }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta name="robots" content="{{ $robots }}">
+  {{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
   {{ if .IsTranslated }}
-    {{ $xDefault := "" }}
     {{ range .AllTranslations }}
-      {{ $hreflang := .Language.Lang }}
-      {{ if $hreflang }}
-        <link rel="alternate" hreflang="{{ $hreflang }}" href="{{ .Permalink }}">
-      {{ end }}
-      {{ if eq .Language.Lang "en" }}
-        {{ $xDefault = .Permalink }}
-      {{ end }}
-    {{ end }}
-    {{ with $xDefault }}
-      <link rel="alternate" hreflang="x-default" href="{{ . }}">
+      <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+      {{ if eq .Language.Lang "en" }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}
     {{ end }}
   {{ end }}
-  {{ range .AlternativeOutputFormats }}
-    {{ printf `
-      <link rel="%s" type="%s" href="%s" title="%s" />` .Rel .MediaType.Type .RelPermalink ($.Site.Title | emojify) |
-      safeHTML
-    }}
+  {{ with .OutputFormats.Get "rss" }}
+    <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Title }}">
   {{ end }}
-
-  {{/* Me */}}
-  {{ with .Site.Params.Author.name }}
-    <meta name="author" content="{{ . }}">
-  {{ end }}
-  {{ with .Site.Params.Author.links }}
-    {{ range $links := . }}
-      {{ range $name, $url := $links }}
-        {{ if not (strings.HasPrefix $url "mailto:") }}
-          <link href="{{ $url }}" rel="me">
-        {{ end }}
-      {{ end }}
-    {{ end }}
-  {{ end }}
-
-  {{/* Open Graph metadata without automatic per-page images. */}}
+  {{ range .Site.Params.profiles }}<link rel="me" href="{{ . }}">{{ end }}
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:title" content="{{ $shareTitle }}">
+  <meta property="og:description" content="{{ $shareDescription }}">
+  <meta property="og:type" content="{{ if $isArticle }}article{{ else if eq .Layout "about" }}profile{{ else }}website{{ end }}">
+  <meta property="og:locale" content="{{ if and (not .IsHome) (eq .Language.Lang "fr") }}fr_FR{{ else }}en_GB{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  {{ with or .Site.Title .Site.Params.title | plainify }}
-    <meta property="og:site_name" content="{{ . }}">
-  {{ end }}
-  {{ with or .Title .Site.Title .Site.Params.title | plainify }}
-    <meta property="og:title" content="{{ . }}">
-  {{ end }}
-  <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with .Site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}">
-  {{ with or .Params.locale .Site.Language.Lang }}
-    <meta property="og:locale" content="{{ replace . "-" "_" }}">
-  {{ end }}
-  {{ if .IsPage }}
-    <meta property="og:type" content="article">
-    {{ with .Section }}<meta property="article:section" content="{{ . }}">{{ end }}
-    {{ $iso8601 := "2006-01-02T15:04:05-07:00" }}
-    {{ with .PublishDate }}<meta property="article:published_time" {{ .Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>{{ end }}
-    {{ with .Lastmod }}<meta property="article:modified_time" {{ .Format $iso8601 | printf "content=%q" | safeHTMLAttr }}>{{ end }}
-    {{ range .GetTerms "tags" | first 6 }}<meta property="article:tag" content="{{ .Page.Title | plainify }}">{{ end }}
-  {{ else }}
-    <meta property="og:type" content="website">
-  {{ end }}
-
-  {{/* Keep Twitter metadata unchanged; only the card type and image vary by page. */}}
+  <meta name="twitter:title" content="{{ $shareTitle }}">
+  <meta name="twitter:description" content="{{ $shareDescription }}">
   <meta name="twitter:card" content="{{ if .IsHome }}summary_large_image{{ else }}summary{{ end }}">
-  <meta name="twitter:title" content="{{ .Title | plainify | emojify }}">
-  {{ with $metaDescription }}
-    <meta name="twitter:description" content="{{ . | plainify }}">
-  {{ end }}
-  {{ if .IsHome }}
-    {{ with .Site.Params.homepageSocialImage }}
-      {{ $socialImage := resources.Get . }}
-      {{ with $socialImage }}
-        <meta name="twitter:image" content="{{ .RelPermalink | absURL }}">
-        <meta name="twitter:image:alt" content="Anass Chahbouni — Identity at scale. Security by design.">
-        <meta property="og:image" content="{{ .RelPermalink | absURL }}">
-        <meta property="og:image:type" content="{{ .MediaType.Type }}">
-        <meta property="og:image:alt" content="Anass Chahbouni — Identity at scale. Security by design.">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
-      {{ end }}
+  {{ with $homepageShare.image }}
+    {{ with resources.Get . }}
+      {{ $imageURL := printf "%s?v=%s" .Permalink (substr (sha256 .Content) 0 12) }}
+      <meta property="og:image" content="{{ $imageURL }}">
+      <meta property="og:image:type" content="{{ .MediaType.Type }}">
+      <meta property="og:image:width" content="{{ .Width }}">
+      <meta property="og:image:height" content="{{ .Height }}">
+      <meta property="og:image:alt" content="{{ $homepageShare.imageAlt }}">
+      <meta name="twitter:image" content="{{ $imageURL }}">
+      <meta name="twitter:image:alt" content="{{ $homepageShare.imageAlt }}">
     {{ end }}
   {{ end }}
-
-  {{/* Site Verification */}}
-  {{ with .Site.Params.verification.google }}
-    <meta name="google-site-verification" content="{{ . }}">
-  {{ end }}
-  {{ with .Site.Params.verification.bing }}
-    <meta name="msvalidate.01" content="{{ . }}">
-  {{ end }}
-  {{ with .Site.Params.verification.pinterest }}
-    <meta name="p:domain_verify" content="{{ . }}">
-  {{ end }}
-  {{ with .Site.Params.verification.yandex }}
-    <meta name="yandex-verification" content="{{ . }}">
-  {{ end }}
-  {{ with .Site.Params.verification.fediverse }}
-    <meta name="fediverse:creator" content="{{ . }}">
-  {{ end }}
-
-  {{ $alg := .Site.Params.fingerprintAlgorithm | default "sha512" }}
-
-  {{/* Preload only above-the-fold local fonts before the stylesheet starts. */}}
-  <link rel="preload" href="{{ "fonts/BricolageGrotesque-Bold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{ partial "favicons.html" . }}
+  {{ partial "schema.html" (dict "page" . "description" $description) }}
   <link rel="preload" href="{{ "fonts/Caveat-Variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-
-  {{/* CSS */}}
-  {{ $cssResources := slice }}
-  {{ $schemeName := .Site.Params.colorScheme | default "blowfish" }}
-  {{ $cssScheme := resources.Get (printf "css/schemes/%s.css" (lower $schemeName)) | default (resources.Get "css/schemes/blowfish.css") }}
-  {{ $cssResources = $cssResources | append $cssScheme }}
-  {{ $cssResources = $cssResources | append (resources.Get "css/compiled/main.css") }}
-  {{ with resources.Get "css/custom.css" }}
-    {{ $cssResources = $cssResources | append . }}
-  {{ end }}
-  {{ if not .Site.Params.disableImageZoom | default true }}
-    {{ $cssResources = $cssResources | append (resources.Get "lib/zoom/style.css") }}
-  {{ end }}
-  {{ $bundleCSS := $cssResources | resources.Concat "css/main.bundle.css" | resources.Minify | resources.Fingerprint $alg }}
-  <link
-    type="text/css"
-    rel="stylesheet"
-    href="{{ $bundleCSS.RelPermalink }}"
-    integrity="{{ $bundleCSS.Data.Integrity }}">
-
-  {{/* Apply the saved appearance before the deferred JavaScript bundle runs. */}}
+  <link rel="preload" href="{{ "fonts/BricolageGrotesque-Bold.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <script>
     (() => {
-      const root = document.documentElement;
-      const sitePreference = root.getAttribute("data-default-appearance");
-      const autoAppearance = root.getAttribute("data-auto-appearance") === "true";
-      let userPreference = null;
-
+      const preferences = document.documentElement.dataset;
       try {
-        userPreference = localStorage.getItem("appearance");
-      } catch (error) {
-        // Storage can be unavailable in privacy-restricted browser contexts.
-      }
+        const appearance = localStorage.getItem("appearance");
+        if (appearance === "dark" || appearance === "light") preferences.themePreference = appearance;
+      } catch {}
+      preferences.theme = preferences.themePreference || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
-      const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)")?.matches;
-      const shouldUseDark =
-        (sitePreference === "dark" && userPreference === null) ||
-        userPreference === "dark" ||
-        (autoAppearance && prefersDark && userPreference !== "light");
-
-      if (shouldUseDark) {
-        root.classList.add("dark");
-      }
+      {{ if and .IsHome (eq .Language.Lang "en") }}
+        {{ range where .Translations "Language.Lang" "fr" }}
+          const address = new URL(location.href);
+          const explicitEnglish = address.searchParams.get("lang") === "en";
+          let language;
+          try {
+            if (explicitEnglish) {
+              localStorage.setItem("site-language", "en");
+              address.searchParams.delete("lang");
+              history.replaceState(history.state, "", address);
+            }
+            language = localStorage.getItem("site-language");
+          } catch {}
+          if (!explicitEnglish && (language === "fr" || (language !== "en" && /^fr(?:-|$)/i.test(navigator.language)))) {
+            location.replace({{ .RelPermalink }} + address.search + address.hash);
+          }
+        {{ end }}
+      {{ end }}
     })();
   </script>
-  {{ partial "language-redirect.html" . }}
-  {{ $enableA11y := .Site.Params.enableA11y | default false }}
-  {{ if $enableA11y }}
-    {{ $jsA11y := resources.Get "js/a11y.js" | resources.Minify | resources.Fingerprint $alg }}
-    <script src="{{ $jsA11y.RelPermalink }}" integrity="{{ $jsA11y.Data.Integrity }}"></script>
-  {{ end }}
-  {{ $showZenMode := .Params.showZenMode | default (.Site.Params.article.showZenMode | default false) }}
-  {{ $shouldIncludeZenMode := or $enableA11y $showZenMode }}
-  {{ if and .IsPage $shouldIncludeZenMode }}
-    {{ $jsZenMode := resources.Get "js/zen-mode.js" | resources.Minify | resources.Fingerprint $alg }}
-    <script
-      type="text/javascript"
-      src="{{ $jsZenMode.RelPermalink }}"
-      integrity="{{ $jsZenMode.Data.Integrity }}"></script>
-  {{ end }}
-  {{ if not .Site.Params.disableImageZoom | default true }}
-    {{ $zoomJS := resources.Get "lib/zoom/zoom.min.umd.js" | resources.Fingerprint $alg }}
-    <script defer src="{{ $zoomJS.RelPermalink }}" integrity="{{ $zoomJS.Data.Integrity }}"></script>
-    {{ $zoomInit := resources.Get "js/medium-zoom.js" | resources.Fingerprint $alg }}
-    <script defer src="{{ $zoomInit.RelPermalink }}" integrity="{{ $zoomInit.Data.Integrity }}"></script>
-  {{ end }}
-  {{ $showReadingProgress := site.Params.article.showReadingProgress | default false }}
-  {{ if isset .Params "showreadingprogress" }}
-    {{ $showReadingProgress = .Params.showReadingProgress }}
-  {{ end }}
-  {{ if and .IsPage $showReadingProgress }}
-    {{ $jsReadingProgress := resources.Get "js/reading-progress.js" | resources.Minify | resources.Fingerprint $alg }}
-    <script
-      type="text/javascript"
-      src="{{ $jsReadingProgress.RelPermalink }}"
-      integrity="{{ $jsReadingProgress.Data.Integrity }}"></script>
-  {{ end }}
-
-  {{/* JS deferred */}}
-  {{ $jsResources := slice }}
-  {{ $jsAppearance := resources.Get "js/appearance.js" | resources.ExecuteAsTemplate "js/appearance.js" . | resources.Minify | resources.Fingerprint $alg }}
-  {{ $jsResources = $jsResources | append $jsAppearance }}
-  {{ if site.Params.footer.showScrollToTop | default true }}
-    {{ $jsResources = $jsResources | append (resources.Get "js/scroll-to-top.js") }}
-  {{ end }}
-  {{ if .Site.Params.enableSearch | default false }}
-    {{ $fuseRaw := resources.Get "lib/fuse/fuse.min.cjs" }}
-    {{ $fuse := resources.FromString "lib/fuse/fuse.min.js" (replace $fuseRaw.Content "module.exports=" "window.Fuse=") }}
-    {{ $jsResources = $jsResources | append $fuse | append (resources.Get "js/search.js") }}
-  {{ end }}
-  {{ if .Site.Params.enableCodeCopy | default false }}
-    {{ $jsResources = $jsResources | append (resources.Get "js/code.js") }}
-  {{ end }}
-  {{ if .Site.Params.rtl | default false }}
-    {{ $jsResources = $jsResources | append (resources.Get "js/rtl.js") }}
-  {{ end }}
-  {{ $jsResources = $jsResources | append (resources.Get "js/katex-render.js") }}
-  {{ $jsResources = $jsResources | append (resources.Get "js/menu-a11y.js") }}
-  {{ $jsResources = $jsResources | append (resources.Get "js/print-support.js") }}
-  {{ $jsResources = $jsResources | append (resources.Get "js/email.js") }}
-  {{ if $jsResources }}
-    {{ $bundleJS := $jsResources | resources.Concat "js/main.bundle.js" | resources.Minify | resources.Fingerprint $alg }}
-    <script
-      defer
-      type="text/javascript"
-      id="script-bundle"
-      src="{{ $bundleJS.RelPermalink }}"
-      integrity="{{ $bundleJS.Data.Integrity }}"
-      data-copy="{{ i18n "code.copy" }}"
-      data-copied="{{ i18n "code.copied" }}"></script>
-  {{ end }}
-
-  {{/* Conditional loaded resources */}}
-  {{ partial "vendor.html" . }}
-
-  {{/* Icons */}}
-  {{ if templates.Exists "partials/favicons.html" }}
-    {{ partialCached "favicons.html" .Site }}
-  {{ else }}
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
-    <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
-  {{ end }}
-
-  {{/* Schema */}}
-  {{ partial "schema.html" . }}
-
-  {{/* Analytics */}}
-  {{ if hugo.IsProduction }}
-    {{ partial "analytics/main.html" . }}
-  {{ end }}
-
-  {{/* Extend head - eg. for custom analytics scripts, etc. */}}
-  {{ if templates.Exists "partials/extend-head.html" }}
-    {{ partialCached "extend-head.html" .Site }}
-  {{ end }}
-
-  {{/* Uncached extend head - Example: https://gohugo.io/methods/page/hasshortcode/ */}}
-  {{ if templates.Exists "partials/extend-head-uncached.html" }}
-    {{ partial "extend-head-uncached.html" . }}
-  {{ end }}
-
-  {{/* Advertisement */}}
-  {{ with .Site.Params.advertisement.adsense }}
-    <meta name="google-adsense-account" content="{{ . }}">
-    <script
-      async
-      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ . }}"
-      crossorigin="anonymous"></script>
-  {{ end }}
+  {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </head>

@@ -1,15 +1,21 @@
 ---
 title: "À propos"
 layout: "about"
-description: "Identité numérique, confiance, ingénierie et open source : les sujets qui guident mon travail."
-summary: "Un aperçu des idées et des projets qui nourrissent mon travail autour de l’identité numérique."
+description: "Quelques mots sur mon travail dans l’identité numérique et ma façon d’aborder la confiance et la cybersécurité."
+summary: "Ce qui guide ma réflexion sur la confiance et la sécurité."
 showDate: false
 showReadingTime: false
 ShowToc: false
 ---
 
-Quand quelqu’un change d’équipe, quels accès doit-il conserver ? Que devient une session quand le service qui l’a ouverte tombe en panne ? Ce sont ces questions, simples en apparence, qui m’ont amené à m’intéresser à l’identité numérique.
+Je suis Anass. Je travaille dans l’identité numérique et j’écris sur la cybersécurité.
 
-J’aime suivre une idée depuis le schéma d’architecture jusqu’au code et à la plateforme qui le fait tourner. Pour une décision d’accès, je veux pouvoir expliquer à la personne concernée ce qui s’est passé, retrouver cette décision dans les journaux et la reproduire dans un test. C’est la même démarche quand j’écris une extension Keycloak, que je conçois une fédération ou que je prépare une montée de version.
+J’aime revenir sur les idées qu’on finit par tenir pour acquises. Une réponse peut s’imposer au point qu’on oublie la question de départ. Quand le contexte évolue, se poser à nouveau cette question permet de voir si la réponse tient encore.
 
-Mes [projets personnels](/fr/projects/) me donnent l’occasion d’essayer des idées, de l’approbation des accès à la simulation de pannes. Je contribue aussi à Keycloak. Sur [mon blog](https://blog.anass.ch/), je partage ce que j’apprends et j’aborde des sujets qui m’intéressent au-delà de l’identité, comme Linux, l’infrastructure ou la réglementation du numérique.
+Faire confiance, c’est accepter une part d’incertitude. Quand je réfléchis à la sécurité d’un système, je me demande qui doit composer avec cette incertitude, quelle liberté les règles laissent à chacun et ce qui se passe quand on se trompe.
+
+J’essaie d’aborder mes propres idées avec la même exigence. Pour moi, être rigoureux, c’est pouvoir expliquer ce qui m’a convaincu et dire ce qui pourrait me faire changer d’avis.
+
+Je prolonge ces réflexions dans mes [projets](/fr/projects/) et sur [mon blog](https://blog.anass.ch/).
+
+Tu peux m’écrire à [contact@anass.ch](mailto:contact@anass.ch).

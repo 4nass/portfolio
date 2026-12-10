@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <div class="standalone">
+    <header class="page-heading"><h1>404</h1></header>
+    <p>{{ i18n "missing" }}</p>
+    <a class="accent-link" href="{{ .Site.Home.RelPermalink }}">{{ i18n "returnHome" }} <span aria-hidden="true">→</span></a>
+  </div>
+{{ end }}

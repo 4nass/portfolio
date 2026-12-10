@@ -1,0 +1,35 @@
+{{ $name := .Params.repository }}
+{{ if $name }}
+  {{ $repo := partialCached "notebook/github-repository.html" $name $name }}
+  <a class="project-card" href="https://github.com/{{ $name }}" aria-label="{{ .Title }} · GitHub">
+    <img class="project-card-cover" src="https://opengraph.githubassets.com/0/{{ $name }}" alt="" width="1200" height="600" loading="lazy">
+    <div class="project-card-body">
+      <div class="project-card-heading">
+        <span class="project-card-mark" aria-hidden="true">{{ partial "site-icon.html" "github" }}</span>
+        <h2 lang="{{ .Language.Lang }}">{{ .Title }}</h2>
+        <span class="project-card-arrow" aria-hidden="true">↗</span>
+      </div>
+      <span class="project-card-slug">{{ $name }}</span>
+      <p class="project-card-description" lang="{{ .Language.Lang }}">{{ $repo.description | default .Description }}</p>
+      {{ with $repo }}
+        <ul class="project-card-stats">
+          {{ with .language }}
+            <li><span class="project-language-dot" data-language="{{ . }}" aria-hidden="true"></span>{{ . }}</li>
+          {{ end }}
+          {{ if isset . "stargazers_count" }}
+            <li title="{{ i18n "githubStars" }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6-4.4-4.3 6.1-.9Z"/></svg>
+              <span>{{ .stargazers_count }}<span class="visually-hidden"> {{ i18n "githubStars" }}</span></span>
+            </li>
+          {{ end }}
+          {{ if isset . "forks_count" }}
+            <li title="{{ i18n "githubForks" }}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v3a5 5 0 0 0 5 5h2a5 5 0 0 0 5-5V7m-6 8v2"/></svg>
+              <span>{{ .forks_count }}<span class="visually-hidden"> {{ i18n "githubForks" }}</span></span>
+            </li>
+          {{ end }}
+        </ul>
+      {{ end }}
+    </div>
+  </a>
+{{ end }}

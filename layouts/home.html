@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <header class="home-intro">
+    <h1>{{ .Title }}</h1>
+    <div class="intro-copy">{{ .Content }}</div>
+    {{ with .Site.GetPage "/projects" }}
+      <a class="accent-link home-projects-link" href="{{ .RelPermalink }}">{{ i18n "goToProjects" }} <span aria-hidden="true">→</span></a>
+    {{ end }}
+  </header>
+  {{ $notebook := .Site.GetPage "/notebook" }}
+  {{ $entries := partial "notebook/pages.html" . }}
+  <section aria-labelledby="recent-entries" class="recent-entries">
+    <h2 id="recent-entries">{{ i18n "latest" }}</h2>
+    {{ with $entries | first 3 }}
+      <ol class="entry-list">
+        {{ range . }}
+          <li>{{ partial "notebook/row.html" (dict "page" . "level" 3 "preview" false) }}</li>
+        {{ end }}
+      </ol>
+    {{ else }}
+      <p class="empty-state">{{ i18n "noNotebookEntries" }}</p>
+    {{ end }}
+    <a class="accent-link more-entries" href="{{ $notebook.RelPermalink }}">{{ i18n "goToNotebook" }} <span aria-hidden="true">→</span></a>
+  </section>
+{{ end }}

@@ -1,0 +1,7 @@
+{{ $entries := slice }}
+{{ range hugo.Sites }}
+  {{ range where .RegularPages "Section" "notebook" }}
+    {{ $entries = $entries | append . }}
+  {{ end }}
+{{ end }}
+{{ return (sort (sort $entries "Weight" "asc") "Date" "desc") }}
